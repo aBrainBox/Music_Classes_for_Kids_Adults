@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Library | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: Resources Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1920&auto=format&fit=crop" alt="Sheet music on piano" class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+            </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-aos="zoom-in">
+                <span class="inline-block py-1 px-3 rounded-full bg-primary-900/50 text-primary-300 border border-primary-700 text-sm font-semibold tracking-wider mb-6">STUDENT PORTAL</span>
+                <h1 class="text-4xl md:text-6xl font-heading font-extrabold text-white mb-6">Practice Library</h1>
+                <p class="text-xl text-slate-300 max-w-2xl mx-auto">Access our comprehensive collection of sheet music, chord charts, backing tracks, and instructor notes.</p>
+                <div class="mt-8 max-w-xl mx-auto relative">
+                    <input type="text" placeholder="Search for songs, scales, or exercises..." class="w-full pl-12 pr-4 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practice Library Categories -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-4">Browse by Category</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <a href="#" class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:border-primary-200 dark:hover:border-primary-800 transition-all" data-aos="fade-up" data-aos-delay="100">
+                        <i data-lucide="file-text" class="w-10 h-10 text-primary-600 dark:text-primary-400 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white">Sheet Music</h3>
+                    </a>
+                    <a href="#" class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center hover:bg-accent-50 dark:hover:bg-accent-900/20 hover:border-accent-200 dark:hover:border-accent-800 transition-all" data-aos="fade-up" data-aos-delay="200">
+                        <i data-lucide="headphones" class="w-10 h-10 text-accent-500 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white">Backing Tracks</h3>
+                    </a>
+                    <a href="#" class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center hover:bg-green-50 dark:hover:bg-green-900/20 hover:border-green-200 dark:hover:border-green-800 transition-all" data-aos="fade-up" data-aos-delay="300">
+                        <i data-lucide="video" class="w-10 h-10 text-green-500 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white">Video Tutorials</h3>
+                    </a>
+                    <a href="#" class="group bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-200 dark:hover:border-purple-800 transition-all" data-aos="fade-up" data-aos-delay="400">
+                        <i data-lucide="book-open" class="w-10 h-10 text-purple-500 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white">Theory Guides</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Featured Practice Resources -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-12" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-2">Featured Downloads</h2>
+                        <p class="text-slate-600 dark:text-slate-400">Most popular practice materials this week.</p>
+                    </div>
+                    <a href="#" class="hidden sm:inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700">View all &rarr;</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Resource 1 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 rounded-xl bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-6">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-900 dark:text-white mb-2">Essential Guitar Chords Poster</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">High-resolution printable poster featuring 24 essential open chords.</p>
+                        <a href="#" class="inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:underline">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download PDF (2.4MB)
+                        </a>
+                    </div>
+                    <!-- Resource 2 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-12 h-12 rounded-xl bg-accent-50 dark:bg-accent-900/20 text-accent-500 flex items-center justify-center mb-6">
+                            <i data-lucide="headphones"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-900 dark:text-white mb-2">Daily Vocal Warm-up Track</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">15-minute guided audio warm-up to prepare your voice safely.</p>
+                        <a href="#" class="inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:underline">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download MP3 (14MB)
+                        </a>
+                    </div>
+                    <!-- Resource 3 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/20 text-green-500 flex items-center justify-center mb-6">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-900 dark:text-white mb-2">Circle of Fifths Reference</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Interactive reference guide for understanding key signatures.</p>
+                        <a href="#" class="inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:underline">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download PDF (1.1MB)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Learning Materials / Instructor Notes -->
+        <section class="py-24 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-primary-900 rounded-[3rem] p-8 md:p-16 relative overflow-hidden" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary-600/30 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent-500/20 rounded-full blur-3xl"></div>
+                    
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Class-Specific Instructor Notes</h2>
+                            <p class="text-primary-100 text-lg mb-8">Currently enrolled students can access exclusive practice notes, customized exercises, and feedback left directly by your instructor after every class.</p>
+                            <a href="login.html" class="inline-flex items-center gap-2 bg-white text-primary-900 px-8 py-4 rounded-full font-bold shadow-lg hover:bg-slate-50 transition-all btn-micro-hover">
+                                Log in to Student Dashboard &rarr;
+                            </a>
+                        </div>
+                        <div class="hidden lg:block relative">
+                            <img src="../assets/images/home1_violin.jpg" alt="Student practicing" class="rounded-3xl shadow-2xl h-[400px] w-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: CTA / Start Practicing -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 text-center">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="zoom-in">
+                <div class="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                    <i data-lucide="play" class="w-8 h-8 ml-1"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-slate-900 dark:text-white mb-6">Ready to Start Practicing?</h2>
+                <p class="text-xl text-slate-600 dark:text-slate-300 mb-10">Grab your instrument, download a resource, and dedicate the next 30 minutes to your craft.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-primary-600 text-white hover:bg-primary-700 px-8 py-4 rounded-full font-bold transition-all shadow-lg text-lg btn-micro-hover">Set Practice Timer</button>
+                    <a href="courses.html" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-primary-500 dark:hover:border-primary-500 px-8 py-4 rounded-full font-bold transition-all text-lg btn-micro-hover">Need a structured course?</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+        // Inline theme and RTL initialization to prevent flicker
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        
+        if (localStorage.dir === 'rtl') {
+            document.documentElement.dir = 'rtl';
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 min-h-screen flex items-center justify-center relative py-12 px-4 sm:px-6 lg:px-8">
+
+    <!-- Top Right Controls -->
+    <div class="absolute top-4 right-4 sm:top-8 sm:right-8 flex gap-3 z-50">
+        <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-800 rounded-full shadow-md border border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Toggle Dark Mode">
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+        </button>
+        <button id="rtl-toggle" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-800 rounded-full shadow-md border border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Toggle RTL">
+            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-3xl shadow-xl w-full max-w-md border border-slate-100 dark:border-slate-700 text-center relative z-10">
+        
+        <!-- Logo + Brand Name -->
+        <a href="../index.html" class="flex items-center justify-center gap-3 mb-8 hover:opacity-90 transition-opacity">
+            <img src="../assets/images/logo.svg" alt="Melodia Logo" class="w-12 h-12 rounded-full">
+            <span class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Melodia</span>
+        </a>
+        
+        <h2 class="text-2xl font-bold font-heading text-slate-900 dark:text-white mb-6">Create Account</h2>
+        
+        <form id="signup-form" action="dashboard.html" class="space-y-5 text-left">
+            <div>
+                <label for="firstName" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">First Name</label>
+                <input type="text" id="firstName" placeholder="John" required class="w-full border border-slate-200 dark:border-slate-700 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-shadow placeholder:text-slate-400 dark:placeholder:text-slate-500">
+            </div>
+            <div>
+                <label for="lastName" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Last Name</label>
+                <input type="text" id="lastName" placeholder="Doe" required class="w-full border border-slate-200 dark:border-slate-700 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-shadow placeholder:text-slate-400 dark:placeholder:text-slate-500">
+            </div>
+            
+            <div>
+                <label for="email" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+                <input type="email" id="email" placeholder="name@example.com" required class="w-full border border-slate-200 dark:border-slate-700 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-shadow placeholder:text-slate-400 dark:placeholder:text-slate-500">
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
+                <div class="relative">
+                    <input type="password" id="password" placeholder="••••••••" required class="w-full border border-slate-200 dark:border-slate-700 p-3.5 pr-12 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-shadow placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                    <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none toggle-password" data-target="password" aria-label="Toggle password visibility">
+                        <i data-lucide="eye" class="w-5 h-5 eye-icon"></i>
+                        <i data-lucide="eye-off" class="w-5 h-5 eye-off-icon hidden"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div>
+                <label for="confirmPassword" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Confirm Password</label>
+                <div class="relative">
+                    <input type="password" id="confirmPassword" placeholder="••••••••" required class="w-full border border-slate-200 dark:border-slate-700 p-3.5 pr-12 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-shadow placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                    <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none toggle-password" data-target="confirmPassword" aria-label="Toggle confirm password visibility">
+                        <i data-lucide="eye" class="w-5 h-5 eye-icon"></i>
+                        <i data-lucide="eye-off" class="w-5 h-5 eye-off-icon hidden"></i>
+                    </button>
+                </div>
+                <p id="password-error" class="hidden text-red-500 dark:text-red-400 text-sm font-bold mt-1.5">Passwords do not match.</p>
+            </div>
+            
+            <div class="mt-2">
+                <label class="flex items-start gap-3 cursor-pointer group">
+                    <input type="checkbox" id="termsCheckbox" class="mt-1 w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-primary-500 bg-white dark:bg-slate-800 transition-colors cursor-pointer shrink-0">
+                    <span class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-tight">
+                        I agree to the <a href="#" class="text-primary-600 dark:text-primary-400 hover:underline font-bold">Terms & Conditions</a> and <a href="#" class="text-primary-600 dark:text-primary-400 hover:underline font-bold">Privacy Policy</a>
+                    </span>
+                </label>
+                <p id="terms-error" class="hidden text-red-500 dark:text-red-400 text-sm font-bold mt-1.5 ml-7">You must accept the terms and conditions.</p>
+            </div>
+
+            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-primary-600/30 hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-slate-800 mt-4">Create Account</button>
+        </form>
+        
+        <!-- Social Login -->
+        <div class="mt-8">
+            <div class="relative flex items-center justify-center">
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200 dark:border-slate-700"></div></div>
+                <div class="relative bg-white dark:bg-slate-800 px-4 text-sm font-medium text-slate-500 dark:text-slate-400">Or continue with</div>
+            </div>
+            
+            <div class="flex justify-center gap-4 mt-6">
+                <button type="button" class="w-12 h-12 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:scale-110 hover:shadow-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Google">
+                    <i class="fa-brands fa-google text-lg"></i>
+                </button>
+                <button type="button" class="w-12 h-12 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-[#1877f2] dark:text-[#3b5998] hover:bg-slate-50 dark:hover:bg-slate-700 hover:scale-110 hover:shadow-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f text-lg"></i>
+                </button>
+                <button type="button" class="w-12 h-12 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-700 hover:scale-110 hover:shadow-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Apple">
+                    <i class="fa-brands fa-apple text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-sm font-medium text-slate-600 dark:text-slate-400">
+            Already have an account? <a href="login.html" class="text-primary-600 dark:text-primary-400 font-bold hover:underline transition-all">Log In</a>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
+
+        // RTL Toggle Logic
+        const rtlBtn = document.getElementById('rtl-toggle');
+        rtlBtn.addEventListener('click', () => {
+            const isRtl = document.documentElement.dir === 'rtl';
+            if (isRtl) {
+                document.documentElement.dir = 'ltr';
+                localStorage.dir = 'ltr';
+            } else {
+                document.documentElement.dir = 'rtl';
+                localStorage.dir = 'rtl';
+            }
+        });
+
+        // Password Visibility Toggle
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                const eyeIcon = this.querySelector('.eye-icon');
+                const eyeOffIcon = this.querySelector('.eye-off-icon');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    eyeIcon.classList.add('hidden');
+                    eyeOffIcon.classList.remove('hidden');
+                } else {
+                    input.type = 'password';
+                    eyeIcon.classList.remove('hidden');
+                    eyeOffIcon.classList.add('hidden');
+                }
+            });
+        });
+
+        // Form Validation Logic
+        const signupForm = document.getElementById('signup-form');
+        signupForm.addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const termsCheckbox = document.getElementById('termsCheckbox');
+            
+            const passwordError = document.getElementById('password-error');
+            const termsError = document.getElementById('terms-error');
+            
+            let isValid = true;
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                passwordError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                passwordError.classList.add('hidden');
+            }
+            
+            // Validate terms checkbox
+            if (!termsCheckbox.checked) {
+                termsError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                termsError.classList.add('hidden');
+            }
+            
+            if (!isValid) {
+                e.preventDefault(); // Prevent submission if validation fails
+            }
+        });
+    </script>
+</body>
+</html>

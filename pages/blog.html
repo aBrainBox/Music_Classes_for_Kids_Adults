@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: Blog Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1920&auto=format&fit=crop"
+                    alt="DJ / Music Background" class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+            </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-aos="zoom-in">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-primary-900/50 text-primary-300 border border-primary-700 text-sm font-semibold tracking-wider mb-6">MELODIA
+                    BLOG</span>
+                <h1 class="text-4xl md:text-6xl font-heading font-extrabold text-white mb-6">Insights & Inspiration</h1>
+                <p class="text-xl text-slate-300 max-w-2xl mx-auto">Tips, news, student spotlights, and everything you
+                    need to know about your musical journey.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Featured Article -->
+        <section class="py-16 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-50 dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col lg:flex-row group"
+                    data-aos="fade-up">
+                    <div class="w-full lg:w-1/2 relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/6671422/pexels-photo-6671422.jpeg"
+                            alt="Musician writing notes"
+                            class="w-full h-full object-cover min-h-[300px] lg:min-h-full transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+                        <span
+                            class="text-primary-600 dark:text-primary-400 font-bold text-sm uppercase tracking-wider mb-2 block">Practice
+                            Tips</span>
+                        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white mb-4">The
+                            Psychology of Perfect Practice</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3">Discover the science behind
+                            effective practice routines. Learn how cognitive psychology principles can help you memorize
+                            pieces faster and reduce performance anxiety.</p>
+
+                        <div class="flex items-center gap-4 mb-8">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop"
+                                alt="Author" class="w-10 h-10 rounded-full object-cover shadow-sm">
+                            <div class="text-sm">
+                                <p class="font-bold text-slate-900 dark:text-white">David Miller</p>
+                                <p class="text-slate-500 dark:text-slate-400">Oct 12, 2026 &middot; 5 min read</p>
+                            </div>
+                        </div>
+
+                        <a href="blog-details.html"
+                            class="inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors w-max group/btn">
+                            Read Article <i data-lucide="arrow-right"
+                                class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Blog Categories -->
+        <section class="py-12 bg-slate-50 dark:bg-slate-800 border-y border-slate-200 dark:border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+                <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white mb-6">Explore Topics</h3>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="#"
+                        class="px-5 py-2.5 rounded-full bg-primary-600 text-white font-medium text-sm shadow-sm transition-transform hover:scale-105">All
+                        Articles</a>
+                    <a href="#"
+                        class="px-5 py-2.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:-translate-y-1">Music
+                        Learning</a>
+                    <a href="#"
+                        class="px-5 py-2.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:-translate-y-1">Practice
+                        Tips</a>
+                    <a href="#"
+                        class="px-5 py-2.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:-translate-y-1">Kids
+                        Music</a>
+                    <a href="#"
+                        class="px-5 py-2.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:-translate-y-1">Adult
+                        Learning</a>
+                    <a href="#"
+                        class="px-5 py-2.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-medium text-sm border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:-translate-y-1">Instruments</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Latest Articles Grid -->
+        <section class="py-24 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12" data-aos="fade-right">
+                    <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white">Latest Articles</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <a href="blog-details.html"
+                        class="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 flex flex-col h-full"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=600&auto=format&fit=crop"
+                                alt="Synthesizer"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 left-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-primary-600 dark:text-primary-400">
+                                Instruments</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3
+                                class="font-bold font-heading text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Choosing Your First Keyboard</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">A comprehensive buyer's
+                                guide for absolute beginners looking to purchase their first digital piano.</p>
+                            <div
+                                class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4 mt-auto">
+                                <span>Oct 05, 2026</span>
+                                <span class="font-semibold text-primary-600 dark:text-primary-400">Read More
+                                    &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 2 -->
+                    <a href="blog-details.html"
+                        class="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 flex flex-col h-full"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/7521075/pexels-photo-7521075.jpeg"
+                                alt="Acoustic Guitar"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 left-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-accent-600 dark:text-accent-400">
+                                Music Learning</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3
+                                class="font-bold font-heading text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Acoustic vs. Electric: Where to Start?</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">We break down the pros
+                                and cons of starting your guitar journey on an acoustic versus an electric instrument.
+                            </p>
+                            <div
+                                class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4 mt-auto">
+                                <span>Sep 28, 2026</span>
+                                <span class="font-semibold text-primary-600 dark:text-primary-400">Read More
+                                    &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 3 -->
+                    <a href="blog-details.html"
+                        class="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 flex flex-col h-full"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/9644697/pexels-photo-9644697.jpeg"
+                                alt="Child singing"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 left-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-green-600 dark:text-green-400">
+                                Kids Music</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3
+                                class="font-bold font-heading text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                How Music Shapes Early Development</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Exploring the lifelong
+                                cognitive and social benefits of introducing music education to children before age 7.
+                            </p>
+                            <div
+                                class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4 mt-auto">
+                                <span>Sep 15, 2026</span>
+                                <span class="font-semibold text-primary-600 dark:text-primary-400">Read More
+                                    &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 4 -->
+                    <a href="blog-details.html"
+                        class="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 flex flex-col h-full"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?q=80&w=600&auto=format&fit=crop"
+                                alt="Sheet music"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 left-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-purple-600 dark:text-purple-400">
+                                Practice Tips</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3
+                                class="font-bold font-heading text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Reading Sheet Music: A Beginner's Guide</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Demystifying the staff.
+                                Simple steps to start reading musical notation without feeling overwhelmed.</p>
+                            <div
+                                class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4 mt-auto">
+                                <span>Sep 02, 2026</span>
+                                <span class="font-semibold text-primary-600 dark:text-primary-400">Read More
+                                    &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 5 -->
+                    <a href="blog-details.html"
+                        class="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 flex flex-col h-full"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1525362081669-2b476bb628c3?q=80&w=600&auto=format&fit=crop"
+                                alt="Adult student playing piano"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 left-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-red-600 dark:text-red-400">
+                                Adult Learning</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3
+                                class="font-bold font-heading text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                It's Never Too Late to Learn</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Overcoming the myth
+                                that you have to start young. Why adult brains are uniquely suited to learn complex
+                                instruments.</p>
+                            <div
+                                class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4 mt-auto">
+                                <span>Aug 21, 2026</span>
+                                <span class="font-semibold text-primary-600 dark:text-primary-400">Read More
+                                    &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Card 6 -->
+                    <a href="blog-details.html"
+                        class="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 flex flex-col h-full"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/7090878/pexels-photo-7090878.jpeg"
+                                alt="Microphone on stage"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 left-4 bg-white dark:bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-blue-600 dark:text-blue-400">
+                                Instruments</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3
+                                class="font-bold font-heading text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                Caring for Your Vocal Cords</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Essential warm-ups and
+                                lifestyle habits to preserve and strengthen your most important instrument: your voice.
+                            </p>
+                            <div
+                                class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4 mt-auto">
+                                <span>Aug 10, 2026</span>
+                                <span class="font-semibold text-primary-600 dark:text-primary-400">Read More
+                                    &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: CTA / Newsletter -->
+        <section
+            class="py-24 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 overflow-hidden relative">
+            <div
+                class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-primary-100 dark:bg-primary-900/20 rounded-full blur-3xl">
+            </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-aos="fade-up">
+                <div
+                    class="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border border-primary-200 dark:border-primary-800">
+                    <i data-lucide="mail" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-slate-900 dark:text-white mb-6">Keep Your
+                    Music Journey in Tune</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 mb-10">Subscribe to our newsletter for exclusive
+                    practice tips, early access to events, and musical inspiration delivered straight to your inbox.</p>
+
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Enter your email address"
+                        class="flex-grow px-6 py-4 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm"
+                        required>
+                    <button type="submit"
+                        class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-full font-bold transition-all shadow-md btn-micro-hover">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+
+</html>

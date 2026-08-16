@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+        // Inline theme and RTL initialization to prevent flicker
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        
+        if (localStorage.dir === 'rtl') {
+            document.documentElement.dir = 'rtl';
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+    <!-- Dashboard Layout -->
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="dashboard-sidebar" class="w-64 bg-white dark:bg-slate-800 border-r rtl:border-l rtl:border-r-0 border-slate-200 dark:border-slate-700 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0 fixed lg:relative z-40 h-full">
+            <div class="h-20 flex items-center px-6 border-b border-slate-200 dark:border-slate-700">
+                <a href="../index.html" class="flex items-center gap-3">
+                    <img src="../assets/images/logo.svg" class="w-8 h-8 rounded-full">
+                    <span class="font-bold text-xl">Melodia</span>
+                </a>
+            </div>
+            <div class="flex-grow overflow-y-auto py-6 px-4">
+                <nav class="space-y-1" id="sidebar-nav">
+                    <a href="#" data-target="section-overview" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 font-medium transition-colors">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Overview
+                    </a>
+                    <a href="#" data-target="section-my-classes" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                        <i data-lucide="music" class="w-5 h-5"></i> My Classes
+                    </a>
+                    <a href="#" data-target="section-book-class" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                        <i data-lucide="calendar" class="w-5 h-5"></i> Book a Class
+                    </a>
+                    <a href="#" data-target="section-my-progress" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                        <i data-lucide="bar-chart" class="w-5 h-5"></i> My Progress
+                    </a>
+                    <a href="#" data-target="section-assignments" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                        <i data-lucide="file-text" class="w-5 h-5"></i> Assignments
+                    </a>
+                    <a href="#" data-target="section-payments" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i> Payments
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+                <a href="#" id="logout-btn" class="flex items-center gap-3 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors">
+                    <i data-lucide="log-out" class="w-5 h-5"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden relative">
+            <!-- Sidebar Overlay for Mobile -->
+            <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+            
+            <!-- Topbar -->
+            <header class="h-20 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-6 z-20 shrink-0">
+                <button id="sidebar-toggle" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <div class="flex items-center gap-4 ml-auto rtl:mr-auto rtl:ml-0">
+                    <button class="p-2 relative text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full focus:outline-none">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <!-- Theme Toggle -->
+                    <button id="dash-theme-toggle" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full focus:outline-none" aria-label="Toggle Dark Mode">
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+                    <!-- RTL Toggle -->
+                    <button id="dash-rtl-toggle" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full focus:outline-none" aria-label="Toggle RTL">
+                        <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-3 ml-4 rtl:mr-4 rtl:ml-0 border-l rtl:border-l-0 rtl:border-r border-slate-200 dark:border-slate-700 pl-4 rtl:pr-4 rtl:pl-0">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop" class="w-10 h-10 rounded-full object-cover border-2 border-primary-500">
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-bold">Anna Smith</p>
+                            <p class="text-xs text-slate-500">Student</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Scrollable Area -->
+            <main class="flex-1 overflow-y-auto p-6 lg:p-8 relative">
+                <div class="max-w-6xl mx-auto">
+                    
+                    <!-- ==============================================
+                         SECTION: OVERVIEW
+                    =============================================== -->
+                    <div id="section-overview" class="dashboard-section block">
+                        <h1 class="text-3xl font-bold mb-2 font-heading">Welcome back, Anna! 👋</h1>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8">Here's what's happening with your musical journey today.</p>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-sm font-semibold text-slate-500">Current Program</h3>
+                                    <div class="w-8 h-8 bg-primary-100 dark:bg-primary-900/30 text-primary-600 rounded-full flex items-center justify-center"><i data-lucide="music" class="w-4 h-4"></i></div>
+                                </div>
+                                <p class="text-xl font-bold">Acoustic Guitar</p>
+                                <p class="text-sm text-green-500 font-medium">Level 2</p>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-sm font-semibold text-slate-500">Module Progress</h3>
+                                    <div class="w-8 h-8 bg-accent-100 dark:bg-accent-900/30 text-accent-600 rounded-full flex items-center justify-center"><i data-lucide="bar-chart" class="w-4 h-4"></i></div>
+                                </div>
+                                <p class="text-2xl font-bold mb-2">65%</p>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full"><div class="bg-accent-500 h-1.5 rounded-full" style="width: 65%"></div></div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-sm font-semibold text-slate-500">Practice Streak</h3>
+                                    <div class="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center"><i data-lucide="flame" class="w-4 h-4"></i></div>
+                                </div>
+                                <p class="text-2xl font-bold">12 Days</p>
+                                <p class="text-sm text-slate-500 font-medium">Keep it up!</p>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-sm font-semibold text-slate-500">Attendance</h3>
+                                    <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center"><i data-lucide="check-circle" class="w-4 h-4"></i></div>
+                                </div>
+                                <p class="text-2xl font-bold">9/10</p>
+                                <p class="text-sm text-slate-500 font-medium">Classes attended</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                            <!-- Upcoming Class -->
+                            <div class="bg-primary-600 text-white p-8 rounded-3xl relative overflow-hidden">
+                                <i data-lucide="calendar" class="absolute -right-4 -bottom-4 w-40 h-40 opacity-10 rtl:-left-4 rtl:-right-auto rtl:scale-x-[-1]"></i>
+                                <h3 class="font-bold text-xl mb-6 relative z-10">Next Class</h3>
+                                <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-6 bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/20">
+                                    <div class="text-center sm:border-r rtl:sm:border-l rtl:sm:border-r-0 border-white/30 sm:pr-6 rtl:sm:pl-6 rtl:sm:pr-0">
+                                        <p class="text-xs uppercase tracking-wider mb-1">Oct</p>
+                                        <p class="text-3xl font-bold font-heading">24</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-lg">Acoustic Guitar - Module 3</p>
+                                        <p class="text-sm text-primary-200">10:00 AM - 11:00 AM</p>
+                                        <p class="text-sm text-primary-200 mt-1 flex items-center gap-1"><i data-lucide="video" class="w-3 h-3"></i> Online via Zoom</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 relative z-10">
+                                    <button class="bg-white text-primary-700 px-6 py-2 rounded-full font-bold text-sm">Join Call</button>
+                                    <button class="border border-white/30 px-6 py-2 rounded-full font-bold text-sm hover:bg-white/10">Reschedule</button>
+                                </div>
+                            </div>
+
+                            <!-- Assignments -->
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h3 class="font-bold text-xl font-heading">Practice Assignments</h3>
+                                    <a href="#" class="text-sm text-primary-600 dark:text-primary-400 font-semibold">View All</a>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="assignment-card flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-100 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 gap-4">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/30 text-primary-600 rounded-full flex items-center justify-center shrink-0"><i data-lucide="music" class="w-5 h-5"></i></div>
+                                            <div>
+                                                <p class="font-bold text-sm">Strumming Pattern #4</p>
+                                                <p class="text-xs text-slate-500">Due in 2 days</p>
+                                            </div>
+                                        </div>
+                                        <button class="mark-complete-btn border border-primary-600 text-primary-600 px-4 py-1.5 rounded-full text-xs font-bold hover:bg-primary-50 dark:hover:bg-primary-900/20 whitespace-nowrap">Mark Done</button>
+                                    </div>
+                                    <div class="assignment-card flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-100 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 gap-4">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center shrink-0"><i data-lucide="check" class="w-5 h-5"></i></div>
+                                            <div>
+                                                <p class="font-bold text-sm line-through text-slate-500">Chord Transitions</p>
+                                                <span class="status-badge bg-green-100 text-green-800 text-[10px] px-2 py-0.5 rounded-full uppercase font-bold inline-block mt-1">Completed</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instructor Notes -->
+                        <div class="bg-accent-50 dark:bg-slate-800/80 border border-accent-100 dark:border-slate-700 p-6 rounded-2xl">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-full flex shrink-0 items-center justify-center text-accent-600"><i data-lucide="message-square" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="font-bold mb-1 flex items-center gap-2">Note from David Chen <span class="text-xs font-normal text-slate-500">Yesterday</span></h4>
+                                    <p class="text-sm text-slate-700 dark:text-slate-300 italic">"Great job on the G to C transition! Remember to keep your thumb relaxed behind the neck. Focus on that for 10 minutes a day this week."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================
+                         SECTION: MY CLASSES
+                    =============================================== -->
+                    <div id="section-my-classes" class="dashboard-section hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                            <h1 class="text-3xl font-bold font-heading">My Classes</h1>
+                            <button class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-full font-medium transition-colors shadow-md shadow-primary-600/20 text-sm w-full sm:w-auto">Book New Class</button>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden mb-8">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-700">
+                                            <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Class Info</th>
+                                            <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Instructor</th>
+                                            <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Schedule</th>
+                                            <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                                            <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 dark:divide-slate-700 text-sm">
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+                                            <td class="p-4">
+                                                <p class="font-bold text-slate-900 dark:text-white">Acoustic Guitar - Module 3</p>
+                                                <p class="text-xs text-slate-500">Beginner to Intermediate</p>
+                                            </td>
+                                            <td class="p-4">David Chen</td>
+                                            <td class="p-4">
+                                                <p class="font-medium text-slate-900 dark:text-white">Oct 24, 2026</p>
+                                                <p class="text-xs text-slate-500">10:00 AM - 11:00 AM</p>
+                                            </td>
+                                            <td class="p-4">
+                                                <span class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-[10px] px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">Upcoming</span>
+                                            </td>
+                                            <td class="p-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button class="bg-primary-600 text-white px-4 py-1.5 rounded-full font-semibold hover:bg-primary-700 transition-colors">Join</button>
+                                                    <button class="text-slate-500 hover:text-primary-600 p-2"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+                                            <td class="p-4">
+                                                <p class="font-bold text-slate-900 dark:text-white">Acoustic Guitar - Module 2</p>
+                                                <p class="text-xs text-slate-500">Beginner to Intermediate</p>
+                                            </td>
+                                            <td class="p-4">David Chen</td>
+                                            <td class="p-4">
+                                                <p class="font-medium text-slate-900 dark:text-white">Oct 17, 2026</p>
+                                                <p class="text-xs text-slate-500">10:00 AM - 11:00 AM</p>
+                                            </td>
+                                            <td class="p-4">
+                                                <span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">Completed</span>
+                                            </td>
+                                            <td class="p-4">
+                                                <button class="border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-1.5 rounded-full font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">View Notes</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================
+                         SECTION: BOOK A CLASS
+                    =============================================== -->
+                    <div id="section-book-class" class="dashboard-section hidden">
+                        <h1 class="text-3xl font-bold mb-8 font-heading">Book a Class</h1>
+                        <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 max-w-3xl">
+                            <form class="space-y-6" onsubmit="event.preventDefault();">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Instrument/Program</label>
+                                    <select class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white appearance-none">
+                                        <option>Acoustic Guitar</option>
+                                        <option>Classical Piano</option>
+                                        <option>Vocal Coaching</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Instructor (Optional)</label>
+                                    <select class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white appearance-none">
+                                        <option>Any Available Instructor</option>
+                                        <option>David Chen</option>
+                                        <option>Sarah Jenkins</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Date</label>
+                                        <input type="date" class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Available Time Slot</label>
+                                        <select class="w-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-slate-900 dark:text-white appearance-none">
+                                            <option>10:00 AM - 11:00 AM</option>
+                                            <option>1:00 PM - 2:00 PM</option>
+                                            <option>4:00 PM - 5:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="pt-4">
+                                    <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg shadow-primary-600/30 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-slate-800">Book Class</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================
+                         SECTION: MY PROGRESS
+                    =============================================== -->
+                    <div id="section-my-progress" class="dashboard-section hidden">
+                        <h1 class="text-3xl font-bold mb-8 font-heading">My Progress</h1>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+                                <h3 class="text-lg font-bold mb-6 text-slate-900 dark:text-white">Acoustic Guitar - Level 2</h3>
+                                <div class="relative w-40 h-40 mx-auto flex items-center justify-center rounded-full border-8 border-slate-100 dark:border-slate-700">
+                                    <div class="absolute inset-0 rounded-full border-8 border-primary-500 border-r-transparent border-t-transparent transform rotate-45"></div>
+                                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white font-heading">65%</span>
+                                </div>
+                                <p class="mt-6 text-slate-600 dark:text-slate-400 font-medium">3 Modules left to complete Level 2</p>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <h3 class="text-lg font-bold mb-6 text-slate-900 dark:text-white">Milestones</h3>
+                                <div class="space-y-6">
+                                    <div class="relative pl-8">
+                                        <div class="absolute left-0 top-0 bottom-[-24px] w-0.5 bg-green-500"></div>
+                                        <div class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-green-500 border-2 border-white dark:border-slate-800"></div>
+                                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">Mastered Basic Chords</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Completed on Sep 15</p>
+                                    </div>
+                                    <div class="relative pl-8">
+                                        <div class="absolute left-0 top-0 bottom-[-24px] w-0.5 bg-primary-500"></div>
+                                        <div class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-primary-500 border-2 border-white dark:border-slate-800"></div>
+                                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">First Full Song</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Completed on Oct 10</p>
+                                    </div>
+                                    <div class="relative pl-8">
+                                        <div class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-700"></div>
+                                        <div class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 border-2 border-white dark:border-slate-800"></div>
+                                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">Barre Chords Mastery</h4>
+                                        <p class="text-xs text-slate-500 mt-1">In Progress</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================
+                         SECTION: ASSIGNMENTS
+                    =============================================== -->
+                    <div id="section-assignments" class="dashboard-section hidden">
+                        <h1 class="text-3xl font-bold mb-8 font-heading">Assignments</h1>
+                        <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700">
+                            <div class="space-y-4">
+                                <div class="assignment-card flex flex-col sm:flex-row sm:items-center justify-between p-6 border border-slate-100 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 gap-4">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 text-primary-600 rounded-full flex items-center justify-center shrink-0 mt-1"><i data-lucide="music" class="w-6 h-6"></i></div>
+                                        <div>
+                                            <p class="font-bold text-lg text-slate-900 dark:text-white">Strumming Pattern #4</p>
+                                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Practice alternating bass notes with syncopated strumming at 80 BPM.</p>
+                                            <p class="text-xs font-bold text-accent-600 mt-3 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> Due in 2 days</p>
+                                        </div>
+                                    </div>
+                                    <button class="mark-complete-btn border-2 border-primary-600 text-primary-600 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors whitespace-nowrap shrink-0">Mark Done</button>
+                                </div>
+                                <div class="assignment-card flex flex-col sm:flex-row sm:items-center justify-between p-6 border border-slate-100 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 gap-4">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center shrink-0 mt-1"><i data-lucide="check" class="w-6 h-6"></i></div>
+                                        <div>
+                                            <p class="font-bold text-lg text-slate-900 dark:text-white line-through opacity-75">Chord Transitions</p>
+                                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 opacity-75">Switch between G, C, and D chords seamlessly.</p>
+                                            <span class="status-badge bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full uppercase font-bold inline-block mt-3">Completed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==============================================
+                         SECTION: PAYMENTS
+                    =============================================== -->
+                    <div id="section-payments" class="dashboard-section hidden">
+                        <h1 class="text-3xl font-bold mb-8 font-heading">Payments</h1>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                            <div class="bg-primary-600 text-white p-8 rounded-3xl relative overflow-hidden lg:col-span-1 shadow-lg shadow-primary-600/20">
+                                <i data-lucide="credit-card" class="absolute -right-4 -bottom-4 w-40 h-40 opacity-10 rtl:-left-4 rtl:-right-auto rtl:scale-x-[-1]"></i>
+                                <h3 class="font-bold text-lg mb-1 relative z-10 text-primary-100">Next Payment Due</h3>
+                                <p class="text-4xl font-extrabold font-heading mb-6 relative z-10">$150.00</p>
+                                <p class="text-sm text-primary-200 mb-6 relative z-10 flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4"></i> Due by Nov 1, 2026</p>
+                                <button class="w-full bg-white text-primary-700 px-6 py-3 rounded-xl font-bold text-sm shadow hover:-translate-y-0.5 transition-transform relative z-10">Pay Now</button>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 lg:col-span-2">
+                                <h3 class="font-bold text-xl font-heading mb-6">Payment History</h3>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr class="border-b border-slate-100 dark:border-slate-700">
+                                                <th class="pb-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Date</th>
+                                                <th class="pb-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Description</th>
+                                                <th class="pb-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Amount</th>
+                                                <th class="pb-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-sm">
+                                            <tr class="border-b border-slate-50 dark:border-slate-700/50">
+                                                <td class="py-4 font-medium">Oct 1, 2026</td>
+                                                <td class="py-4">Monthly Tuition - Acoustic Guitar</td>
+                                                <td class="py-4 font-bold text-slate-900 dark:text-white">$150.00</td>
+                                                <td class="py-4"><span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] px-2 py-1 rounded-full uppercase font-bold tracking-wider">Paid</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-4 font-medium">Sep 1, 2026</td>
+                                                <td class="py-4">Monthly Tuition - Acoustic Guitar</td>
+                                                <td class="py-4 font-bold text-slate-900 dark:text-white">$150.00</td>
+                                                <td class="py-4"><span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] px-2 py-1 rounded-full uppercase font-bold tracking-wider">Paid</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>lucide.createIcons();</script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

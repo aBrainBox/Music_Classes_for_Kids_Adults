@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adult Music Program | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 relative">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: Adult Program Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden text-center text-white">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1525362081669-2b476bb628c3?q=80&w=1920&auto=format&fit=crop"
+                    class="w-full h-full object-cover opacity-20" alt="Adult playing piano">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-4xl mx-auto px-4" data-aos="zoom-in">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-primary-900/50 text-primary-300 border border-primary-700 text-sm font-semibold tracking-wider mb-6">ADULT
+                    & HOBBYIST PROGRAM</span>
+                <h1 class="text-4xl md:text-6xl font-heading font-extrabold text-white mb-6">It's Never Too Late to
+                    Learn</h1>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">Whether you're picking up an instrument for
+                    the first time or returning to a childhood passion, our adult classes offer a relaxed, encouraging
+                    environment tailored to your goals.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#classes"
+                        class="bg-primary-600 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-primary-700 transition-all text-lg btn-micro-hover">Explore
+                        Classes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Why Adults Learn Music -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="w-full lg:w-1/2" data-aos="fade-right">
+                        <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-6">Music as a
+                            Lifestyle</h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">For adults, music is often about
+                            stress relief, cognitive engagement, and finding a creative outlet outside of work and daily
+                            responsibilities.</p>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">Our curriculum skips the rigid exams
+                            and focuses on what you actually want to play, keeping you motivated and inspired every step
+                            of the way.</p>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2"
+                                    class="w-6 h-6 text-primary-600 dark:text-primary-400 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Stress Relief</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Unwind after a long day.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2"
+                                    class="w-6 h-6 text-primary-600 dark:text-primary-400 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Brain Health</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Keep your mind sharp.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2"
+                                    class="w-6 h-6 text-primary-600 dark:text-primary-400 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Community</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Meet fellow music lovers.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2"
+                                    class="w-6 h-6 text-primary-600 dark:text-primary-400 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Creative Outlet</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Express yourself freely.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 relative" data-aos="fade-left">
+                        <div
+                            class="absolute inset-0 bg-primary-600 rounded-3xl rotate-3 scale-105 opacity-20 dark:opacity-40">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop"
+                            class="rounded-3xl shadow-xl relative z-10 w-full object-cover aspect-square"
+                            alt="Adult playing guitar">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Flexible Options -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-heading font-bold mb-12 text-slate-900 dark:text-white" data-aos="fade-up">
+                    Designed for Busy Schedules</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg transition-all"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <i data-lucide="calendar-clock"
+                            class="w-12 h-12 text-primary-600 dark:text-primary-400 mx-auto mb-6"></i>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Evening & Weekend
+                            Slots</h3>
+                        <p class="text-slate-600 dark:text-slate-400">We offer extended hours specifically tailored for
+                            working professionals who can only attend after 6 PM or on weekends.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg transition-all"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <i data-lucide="laptop" class="w-12 h-12 text-accent-500 mx-auto mb-6"></i>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Hybrid Learning
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400">Traveling for work? No problem. Switch seamlessly
+                            between in-person studio lessons and high-quality Zoom sessions.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg transition-all md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <i data-lucide="bar-chart-3" class="w-12 h-12 text-green-500 mx-auto mb-6"></i>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Self-Paced
+                            Tracking</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Use your Student Dashboard to access teacher
+                            notes, recorded exercises, and track your progress at your own comfortable pace.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Popular Adult Classes -->
+        <section id="classes" class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="mb-12" data-aos="fade-right">
+                    <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-4">Popular Pathways
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">These are the most requested programs by our
+                        adult students.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Class 1 -->
+                    <a href="course-details.html"
+                        class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all h-[400px]"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.pexels.com/photos/10423281/pexels-photo-10423281.jpeg"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Acoustic Guitar">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8">
+                            <h3 class="text-white font-bold font-heading text-2xl mb-2">Acoustic Guitar Foundations</h3>
+                            <p class="text-slate-300 text-sm mb-4">Learn open chords, fingerpicking, and campfire
+                                classics in a relaxed setting.</p>
+                            <span
+                                class="inline-flex items-center gap-2 text-primary-400 font-bold group-hover:translate-x-2 transition-transform">Learn
+                                More <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Class 2 -->
+                    <a href="course-details.html"
+                        class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all h-[400px]"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.pexels.com/photos/8044174/pexels-photo-8044174.jpeg"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Jazz Piano">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8">
+                            <h3 class="text-white font-bold font-heading text-2xl mb-2">Jazz & Blues Piano</h3>
+                            <p class="text-slate-300 text-sm mb-4">Move beyond sheet music. Learn improvisation, chord
+                                voicings, and groove.</p>
+                            <span
+                                class="inline-flex items-center gap-2 text-primary-400 font-bold group-hover:translate-x-2 transition-transform">Learn
+                                More <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Class 3 -->
+                    <a href="course-details.html"
+                        class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all h-[400px] md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.pexels.com/photos/164745/pexels-photo-164745.jpeg"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Vocals">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8">
+                            <h3 class="text-white font-bold font-heading text-2xl mb-2">Vocal Performance</h3>
+                            <p class="text-slate-300 text-sm mb-4">Develop breathing techniques, expand your range, and
+                                find your unique voice.</p>
+                            <span
+                                class="inline-flex items-center gap-2 text-primary-400 font-bold group-hover:translate-x-2 transition-transform">Learn
+                                More <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Start CTA -->
+        <section class="py-24 bg-primary-600 text-white text-center">
+            <div class="max-w-3xl mx-auto px-4" data-aos="zoom-in">
+                <i data-lucide="play-circle" class="w-16 h-16 text-white/80 mx-auto mb-6"></i>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 text-white">Start Your Musical Journey Today
+                </h2>
+                <p class="text-xl text-primary-100 mb-10">Whether you want to play for friends or just for yourself,
+                    we're here to help you hit the right notes.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html"
+                        class="bg-white text-primary-600 px-8 py-4 rounded-full font-bold shadow-lg hover:bg-slate-100 transition-all text-lg btn-micro-hover">Schedule
+                        a Consultation</a>
+                    <a href="courses.html"
+                        class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-full font-bold transition-all text-lg btn-micro-hover">View
+                        All Classes</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Music Program | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 relative">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: Kids Program Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden text-center text-white">
+            <div class="absolute inset-0">
+                <img src="https://images.pexels.com/photos/9643913/pexels-photo-9643913.jpeg"
+                    class="w-full h-full object-cover opacity-20" alt="Child singing or playing instrument">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-4xl mx-auto px-4" data-aos="zoom-in">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-accent-900/50 text-accent-300 border border-accent-700 text-sm font-semibold tracking-wider mb-6">AGES
+                    5 - 12</span>
+                <h1 class="text-4xl md:text-6xl font-heading font-extrabold text-white mb-6">Spark Their Musical
+                    Imagination</h1>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">Fun, engaging, and foundational music classes
+                    designed specifically for growing minds. Watch your child build confidence while learning the
+                    universal language of music.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#programs"
+                        class="bg-accent-500 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-accent-600 transition-all text-lg btn-micro-hover">Explore
+                        Programs</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Why Music Helps Kids -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl font-heading font-bold mb-4 text-slate-900 dark:text-white">Why Music Education
+                        Matters</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Early exposure to music
+                        provides lifelong benefits that extend far beyond the classroom.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center shadow-sm hover:shadow-xl transition-all"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="brain" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Cognitive
+                            Development</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Learning to read and play music strengthens neural
+                            pathways, improving memory, math, and language skills.</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center shadow-sm hover:shadow-xl transition-all"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="heart" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Emotional
+                            Confidence</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Performing and mastering an instrument builds
+                            self-esteem and provides a healthy emotional outlet.</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center shadow-sm hover:shadow-xl transition-all md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div
+                            class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="users" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Social Skills
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400">Group classes and ensembles teach children the
+                            value of teamwork, listening, and collaboration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Kids Instrument Programs -->
+        <section id="programs"
+            class="py-24 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <div class="max-w-3xl mx-auto">
+                        <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-4">Specialized
+                            Programs</h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400">Tailored curriculums designed for small
+                            hands and active minds, using game-based learning.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="course-details.html"
+                        class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 block"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/5278429/pexels-photo-5278429.jpeg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                alt="Kids Piano">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
+                                <h3 class="text-white font-bold font-heading text-xl">Little Keys (Piano)</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Color-coded notation and
+                                interactive games to build strong finger dexterity and rhythm.</p>
+                            <span class="text-accent-500 font-semibold text-sm">Ages 5-8</span>
+                        </div>
+                    </a>
+
+                    <a href="course-details.html"
+                        class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 block"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/8190766/pexels-photo-8190766.jpeg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                alt="Kids Guitar">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
+                                <h3 class="text-white font-bold font-heading text-xl">Mini Strummers</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Using 1/2 and 3/4 size guitars,
+                                we focus on basic chords, strumming patterns, and popular songs.</p>
+                            <span class="text-accent-500 font-semibold text-sm">Ages 7-12</span>
+                        </div>
+                    </a>
+
+                    <a href="course-details.html"
+                        class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 block"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/7521350/pexels-photo-7521350.jpeg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                alt="Kids Vocals">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
+                                <h3 class="text-white font-bold font-heading text-xl">Vocal Stars</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Safe vocal exercises, pitch
+                                training, and stage presence basics for budding singers.</p>
+                            <span class="text-accent-500 font-semibold text-sm">Ages 6-12</span>
+                        </div>
+                    </a>
+
+                    <a href="course-details.html"
+                        class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 block"
+                        data-aos="fade-up" data-aos-delay="400">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/8471931/pexels-photo-8471931.jpeg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                alt="Kids Violin">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
+                                <h3 class="text-white font-bold font-heading text-xl">Violin Explorers</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Proper posture, bowing
+                                techniques, and ear training based on the Suzuki method principles.</p>
+                            <span class="text-accent-500 font-semibold text-sm">Ages 5-10</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Learning Environment / Facilities -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="w-full lg:w-1/2" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/8363027/pexels-photo-8363027.jpeg"
+                            class="rounded-3xl shadow-2xl object-cover" alt="Classroom environment">
+                    </div>
+                    <div class="w-full lg:w-1/2" data-aos="fade-left">
+                        <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-6">A Safe,
+                            Inspiring Environment</h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">We've designed our academy
+                            specifically with young learners in mind. Every classroom is built to maximize focus while
+                            keeping the atmosphere fun and vibrant.</p>
+
+                        <ul class="space-y-6">
+                            <li class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="shield" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-lg">Fully Vetted
+                                        Instructors</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">All our teachers undergo strict
+                                        background checks and are specifically trained in childhood music education.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="music" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-lg">Kid-Sized Instruments
+                                    </h4>
+                                    <p class="text-slate-600 dark:text-slate-400">We provide appropriately sized
+                                        instruments so learning is physically comfortable and encouraging.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="smile" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-lg">Parent Waiting Lounge
+                                    </h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Relax with free Wi-Fi and coffee while
+                                        you watch your child's progress through our observation windows.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Parent CTA -->
+        <section class="py-24 bg-accent-600 text-white text-center">
+            <div class="max-w-3xl mx-auto px-4" data-aos="zoom-in">
+                <i data-lucide="star" class="w-16 h-16 text-white/80 mx-auto mb-6"></i>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 text-white">Give Them the Gift of Music</h2>
+                <p class="text-xl text-accent-100 mb-10">Sign up for a risk-free trial lesson. Let our expert teachers
+                    find the perfect instrument for your child.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html"
+                        class="bg-white text-accent-600 px-8 py-4 rounded-full font-bold shadow-lg hover:bg-slate-100 transition-all text-lg btn-micro-hover">Book
+                        a Trial Lesson</a>
+                    <a href="courses.html"
+                        class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-accent-600 px-8 py-4 rounded-full font-bold transition-all text-lg btn-micro-hover">View
+                        Full Schedule</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+
+</html>

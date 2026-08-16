@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://melodia-academy.example.com/sitemap.xml
+
+# Disallow access to dashboard and auth pages for generic crawlers
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /signup.html

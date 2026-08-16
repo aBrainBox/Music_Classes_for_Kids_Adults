@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 relative">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: 404 Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden text-center text-white">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1920&auto=format&fit=crop" class="w-full h-full object-cover opacity-20" alt="Broken piano string">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-2xl mx-auto px-4" data-aos="zoom-in">
+                <h1 class="text-8xl md:text-9xl font-heading font-extrabold text-primary-500 mb-4">404</h1>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">Looks like this note missed the beat.</h2>
+                <p class="text-xl text-slate-300 mb-10">The page you're looking for doesn't exist, has been moved, or is temporarily unavailable.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="../index.html" class="bg-primary-600 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-primary-700 transition-all text-lg btn-micro-hover">Return Home</a>
+                    <a href="contact.html" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary-700 px-8 py-4 rounded-full font-bold transition-all text-lg btn-micro-hover">Contact Support</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Quick Search -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-center">
+            <div class="max-w-3xl mx-auto px-4" data-aos="fade-up">
+                <h2 class="text-3xl font-heading font-bold mb-6 text-slate-900 dark:text-white">Let's help you find your way</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">Search our website to find what you were looking for.</p>
+                <div class="relative max-w-xl mx-auto">
+                    <input type="text" placeholder="Search classes, instructors, or resources..." class="w-full pl-12 pr-4 py-4 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                    <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary-600 text-white px-6 py-2 rounded-full font-bold hover:bg-primary-700 transition">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Popular Pages Links -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-heading font-bold mb-12 text-center text-slate-900 dark:text-white" data-aos="fade-up">Popular Destinations</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <a href="courses.html" class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all text-center border border-slate-100 dark:border-slate-700 group" data-aos="fade-up" data-aos-delay="100">
+                        <i data-lucide="music" class="w-12 h-12 text-primary-600 dark:text-primary-400 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Our Classes</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Explore our programs for kids and adults.</p>
+                    </a>
+                    <a href="instructors.html" class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all text-center border border-slate-100 dark:border-slate-700 group" data-aos="fade-up" data-aos-delay="200">
+                        <i data-lucide="users" class="w-12 h-12 text-accent-500 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Instructors</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Meet our world-class music faculty.</p>
+                    </a>
+                    <a href="blog.html" class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all text-center border border-slate-100 dark:border-slate-700 group md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto" data-aos="fade-up" data-aos-delay="300">
+                        <i data-lucide="book-open" class="w-12 h-12 text-green-500 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Music Blog</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Read our latest tips and academy news.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Recommended Classes (While you're here) -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-end mb-12" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white mb-2">Check out our top classes</h2>
+                        <p class="text-slate-600 dark:text-slate-400">You might find exactly what you're looking for here.</p>
+                    </div>
+                    <a href="courses.html" class="hidden sm:inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700">View all classes &rarr;</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <a href="course-details.html" class="group flex flex-col sm:flex-row bg-slate-50 dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-700" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=400&auto=format&fit=crop" class="w-full sm:w-48 h-48 sm:h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6 flex flex-col justify-center">
+                            <span class="text-xs font-bold tracking-wider text-primary-600 dark:text-primary-400 uppercase mb-2">Adult Program</span>
+                            <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2 group-hover:text-primary-600 transition-colors">Acoustic Guitar Foundations</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm">Master the basics of acoustic guitar in this comprehensive 12-week program.</p>
+                        </div>
+                    </a>
+                    <a href="course-details.html" class="group flex flex-col sm:flex-row bg-slate-50 dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-700" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?q=80&w=400&auto=format&fit=crop" class="w-full sm:w-48 h-48 sm:h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6 flex flex-col justify-center">
+                            <span class="text-xs font-bold tracking-wider text-accent-600 dark:text-accent-400 uppercase mb-2">Kids Program</span>
+                            <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2 group-hover:text-accent-600 transition-colors">Little Mozarts Piano</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm">A fun, interactive introduction to piano and music theory for ages 5-8.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Still need help? CTA -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 text-center">
+            <div class="max-w-3xl mx-auto px-4" data-aos="zoom-in">
+                <i data-lucide="life-buoy" class="w-16 h-16 text-primary-600 dark:text-primary-400 mx-auto mb-6"></i>
+                <h2 class="text-3xl font-heading font-bold mb-4 text-slate-900 dark:text-white">Still can't find it?</h2>
+                <p class="text-xl text-slate-600 dark:text-slate-400 mb-8">Our support team is here to help point you in the right direction.</p>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-primary-600 text-white hover:bg-primary-700 px-8 py-4 rounded-full font-bold transition-all shadow-lg text-lg btn-micro-hover">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> Send us a message
+                </a>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

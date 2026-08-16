@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Details | Melodia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: Article Hero -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+                <span class="inline-block py-1 px-3 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-sm font-bold tracking-wider mb-6">PRACTICE TIPS</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">5 Tips for Better Practice</h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">Discover how to structure your daily practice sessions for maximum retention and technique improvement.</p>
+                <div class="flex items-center justify-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop" alt="Author" class="w-12 h-12 rounded-full object-cover shadow-sm">
+                    <div class="text-left text-sm">
+                        <p class="font-bold text-slate-900 dark:text-white">Sarah Jenkins</p>
+                        <p class="text-slate-500 dark:text-slate-400">Piano Instructor &middot; Oct 15, 2026 &middot; 5 min read</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Main Article Content -->
+        <section class="py-16 bg-white dark:bg-slate-900">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg dark:prose-invert prose-primary" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1200&auto=format&fit=crop" class="w-full h-80 md:h-96 object-cover rounded-3xl mb-12 shadow-xl" alt="Piano keys">
+                
+                <p class="lead text-xl text-slate-600 dark:text-slate-300 font-medium">Consistency is key when learning an instrument, but how you practice is just as important as how often you practice. Many students spend hours at their instrument without seeing real progress.</p>
+                
+                <h2 class="text-2xl font-bold font-heading mt-10 mb-4 text-slate-900 dark:text-white">1. Set Clear Goals Before You Start</h2>
+                <p class="text-slate-600 dark:text-slate-300">Don't just sit down and play through pieces you already know. Decide exactly what you want to achieve in this session. Are you mastering a tricky four-bar phrase? Are you working on dynamic contrast? Specific goals lead to specific improvements.</p>
+                
+                <h2 class="text-2xl font-bold font-heading mt-10 mb-4 text-slate-900 dark:text-white">2. Use a Metronome</h2>
+                <p class="text-slate-600 dark:text-slate-300">Rhythm is the foundation of all music. Using a metronome keeps you honest and forces you to play evenly. Start slowly, and only increase the tempo when you can play the section flawlessly three times in a row.</p>
+
+                <blockquote class="border-l-4 border-primary-500 pl-6 my-8 italic text-xl text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-6 rounded-r-xl">
+                    "Amateurs practice until they get it right; professionals practice until they can't get it wrong."
+                </blockquote>
+
+                <h2 class="text-2xl font-bold font-heading mt-10 mb-4 text-slate-900 dark:text-white">3. Break It Down</h2>
+                <p class="text-slate-600 dark:text-slate-300">Never practice a mistake. If you stumble, stop. Isolate the exact two notes where the transition failed. Practice just those two notes, then add one note before and one after. Build the phrase back up slowly.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Practice / Key Takeaways -->
+        <section class="py-12 bg-white dark:bg-slate-900">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="fade-up">
+                <div class="bg-primary-50 dark:bg-slate-800 rounded-3xl p-8 border border-primary-100 dark:border-slate-700">
+                    <h3 class="text-2xl font-bold font-heading text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                        <i data-lucide="check-circle" class="text-primary-600 dark:text-primary-400"></i> Key Takeaways
+                    </h3>
+                    <ul class="space-y-4 text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-200 dark:bg-primary-900/50 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 text-sm font-bold">1</span>
+                            Set micro-goals for every single practice session.
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-200 dark:bg-primary-900/50 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 text-sm font-bold">2</span>
+                            Embrace the metronome as your most honest teacher.
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-primary-200 dark:bg-primary-900/50 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 text-sm font-bold">3</span>
+                            Isolate mistakes immediately instead of playing through them.
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-4 pt-8 border-t border-slate-200 dark:border-slate-800">
+                    <span class="font-bold text-slate-900 dark:text-white">Share this article:</span>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Related Articles -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl font-heading font-bold text-slate-900 dark:text-white">More Like This</h2>
+                    <a href="blog.html" class="hidden sm:inline-flex items-center gap-2 font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700">View all articles &rarr;</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Related 1 -->
+                    <a href="blog-details.html" class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1522863602463-afebb88ee6d8?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Sheet music">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-2 block">Theory</span>
+                            <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white mb-2">Mastering Sight Reading</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">How to read ahead and stop stumbling over new pieces.</p>
+                        </div>
+                    </a>
+                    <!-- Related 2 -->
+                    <a href="blog-details.html" class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1549834125-82d3c48159a3?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Metronome">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-accent-600 dark:text-accent-400 uppercase tracking-wider mb-2 block">Technique</span>
+                            <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white mb-2">The Magic of Slow Practice</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Why playing at half speed doubles your learning rate.</p>
+                        </div>
+                    </a>
+                    <!-- Related 3 -->
+                    <a href="blog-details.html" class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Piano hands">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-green-600 dark:text-green-400 uppercase tracking-wider mb-2 block">Instruments</span>
+                            <h3 class="font-bold font-heading text-lg text-slate-900 dark:text-white mb-2">Finger Independence</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Exercises to decouple your ring and pinky fingers.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Newsletter / CTA -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 text-center relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" data-aos="zoom-in">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-slate-900 dark:text-white mb-6">Never Miss a Beat</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 mb-10">Get our latest articles and practice tips delivered to your inbox every week.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-6 py-4 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm" required>
+                    <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-full font-bold transition-all shadow-md btn-micro-hover">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

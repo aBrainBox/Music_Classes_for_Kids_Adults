@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 relative">
+    <melodia-header></melodia-header>
+    <main class="pt-20">
+        <!-- Section 1: Coming Soon Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden text-center text-white">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=1920&auto=format&fit=crop" class="w-full h-full object-cover opacity-20" alt="Concert audience">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-3xl mx-auto px-4" data-aos="zoom-in">
+                <div class="inline-flex items-center gap-2 bg-primary-900/50 text-primary-300 border border-primary-700 px-4 py-2 rounded-full text-sm font-bold tracking-wider mb-6">
+                    <div class="w-2 h-2 rounded-full bg-primary-400 animate-pulse"></div> TUNING OUR INSTRUMENTS
+                </div>
+                <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-white mb-6">Something Beautiful is Coming</h1>
+                <p class="text-xl text-slate-300 mb-10">We are putting the final touches on a brand new, premium music education experience for kids and adults.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mb-8 bg-white/10 backdrop-blur-md p-2 rounded-2xl md:rounded-full border border-white/20">
+                    <input type="email" placeholder="Enter your email to be notified..." required class="w-full px-6 py-4 bg-transparent text-white placeholder-white/60 focus:outline-none flex-grow">
+                    <button class="bg-primary-600 text-white px-8 py-4 rounded-xl md:rounded-full font-bold hover:bg-primary-700 transition shadow-lg btn-micro-hover whitespace-nowrap">Notify Me</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section 2: What We're Building -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl font-heading font-bold mb-4 text-slate-900 dark:text-white">Why the Wait?</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">We're designing a state-of-the-art academy that goes beyond just playing notes.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center" data-aos="fade-up" data-aos-delay="100">
+                        <i data-lucide="monitor" class="w-12 h-12 text-primary-600 dark:text-primary-400 mx-auto mb-6"></i>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Digital Integration</h3>
+                        <p class="text-slate-600 dark:text-slate-400">A custom-built student dashboard to track progress, access notes, and book classes seamlessly.</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <i data-lucide="music" class="w-12 h-12 text-accent-500 mx-auto mb-6"></i>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Premium Facilities</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Acoustically treated rooms with top-tier instruments for the best learning environment.</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto" data-aos="fade-up" data-aos-delay="300">
+                        <i data-lucide="users" class="w-12 h-12 text-green-500 mx-auto mb-6"></i>
+                        <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-4">Curated Faculty</h3>
+                        <p class="text-slate-600 dark:text-slate-400">We're hand-picking the city's finest touring musicians who are also passionate educators.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Programs Teaser -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-slate-900 dark:text-white">Classes for Everyone</h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">Whether you are 5 or 85, a complete beginner or a gigging musician, Melodia will have a program tailored for you.</p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center"><i data-lucide="check" class="w-4 h-4"></i></div> <span class="font-medium">Early Childhood Music (Ages 3-5)</span></li>
+                            <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center"><i data-lucide="check" class="w-4 h-4"></i></div> <span class="font-medium">Kids Instrument Foundations (Ages 6-12)</span></li>
+                            <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center"><i data-lucide="check" class="w-4 h-4"></i></div> <span class="font-medium">Teen Performance Ensembles</span></li>
+                            <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center"><i data-lucide="check" class="w-4 h-4"></i></div> <span class="font-medium">Adult Hobby & Masterclasses</span></li>
+                        </ul>
+                    </div>
+                    <div class="relative" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=800&auto=format&fit=crop" class="rounded-3xl shadow-2xl object-cover" alt="Student playing piano">
+                        <div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 animate-bounce">
+                            <p class="font-bold font-heading text-slate-900 dark:text-white text-lg">Launching Soon!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Behind the Scenes -->
+        <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-heading font-bold mb-12 text-slate-900 dark:text-white" data-aos="fade-up">Behind the Scenes</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="rounded-3xl overflow-hidden aspect-square" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-3xl overflow-hidden aspect-square" data-aos="zoom-in" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-3xl overflow-hidden aspect-square" data-aos="zoom-in" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-3xl overflow-hidden aspect-square bg-primary-600 flex flex-col items-center justify-center p-6 text-white" data-aos="zoom-in" data-aos-delay="400">
+                        <i data-lucide="instagram" class="w-10 h-10 mb-2"></i>
+                        <span class="font-bold text-lg">Follow our build</span>
+                        <span class="text-primary-200 text-sm">@melodia.academy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Connect CTA -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 text-center">
+            <div class="max-w-2xl mx-auto px-4" data-aos="zoom-in">
+                <h2 class="text-3xl font-heading font-bold mb-6 text-slate-900 dark:text-white">Have questions?</h2>
+                <p class="text-xl text-slate-600 dark:text-slate-400 mb-8">While we build the site, our admissions team is already answering questions and taking pre-registrations.</p>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-primary-600 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-primary-700 transition-all text-lg btn-micro-hover">
+                    <i data-lucide="mail" class="w-5 h-5"></i> Contact Admissions
+                </a>
+            </div>
+        </section>
+    </main>
+    <melodia-footer></melodia-footer>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

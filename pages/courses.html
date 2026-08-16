@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses & Classes | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300">
+
+    <!-- HEADER (Simplified) -->
+    <melodia-header></melodia-header>
+
+    <main class="pt-20">
+        <!-- Section 1: Hero -->
+        <section class="relative py-24 bg-slate-900 overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1920&auto=format&fit=crop" alt="Instruments" class="w-full h-full object-cover opacity-20">
+            </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-aos="fade-up">
+                <h1 class="text-4xl md:text-6xl font-heading font-extrabold text-white mb-6">Explore Our Classes</h1>
+                <p class="text-xl text-slate-300 max-w-2xl mx-auto">Find the perfect instrument and program tailored to your skill level and age group.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Instrument Categories & Filters -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Filters -->
+                <div class="mb-12" data-aos="fade-up">
+                    <div class="flex flex-wrap gap-4 justify-center" id="course-filters">
+                        <button class="px-6 py-2 rounded-full bg-primary-600 text-white font-medium filter-btn" data-filter="all">All Instruments</button>
+                        <button class="px-6 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium filter-btn" data-filter="guitar">Guitar</button>
+                        <button class="px-6 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium filter-btn" data-filter="piano">Piano</button>
+                        <button class="px-6 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium filter-btn" data-filter="vocals">Vocals</button>
+                        <button class="px-6 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium filter-btn" data-filter="violin">Violin</button>
+                    </div>
+                </div>
+
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="course-grid">
+                    <!-- Item -->
+                    <div class="course-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-700" data-category="guitar">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop" alt="Guitar" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">Acoustic Guitar Foundations</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4 text-sm">Perfect for absolute beginners. Learn chords, strumming, and basic theory.</p>
+                            <a href="course-details.html" class="text-primary-600 font-semibold flex items-center gap-1 hover:gap-2 transition-all">Details <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <!-- Item -->
+                    <div class="course-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-700" data-category="piano">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=800&auto=format&fit=crop" alt="Piano" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">Classical Piano</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4 text-sm">Explore classical repertoire and advanced hand independence.</p>
+                            <a href="course-details.html" class="text-primary-600 font-semibold flex items-center gap-1 hover:gap-2 transition-all">Details <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <!-- Item -->
+                    <div class="course-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-700 md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto" data-category="vocals">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1526478806334-5fd488fcaabc?q=80&w=800&auto=format&fit=crop" alt="Vocals" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">Vocal Performance</h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4 text-sm">Develop stage presence, breathing control, and pitch perfection.</p>
+                            <a href="course-details.html" class="text-primary-600 font-semibold flex items-center gap-1 hover:gap-2 transition-all">Details <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Course Levels -->
+        <section class="py-24 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-heading font-bold mb-12">Pathways for Every Level</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="p-8 border border-slate-200 dark:border-slate-700 rounded-3xl">
+                        <i data-lucide="seedling" class="w-10 h-10 text-primary-500 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Beginner</h3>
+                        <p class="text-slate-600 dark:text-slate-400">No prior experience needed. Start your musical journey right.</p>
+                    </div>
+                    <div class="p-8 border border-slate-200 dark:border-slate-700 rounded-3xl">
+                        <i data-lucide="trending-up" class="w-10 h-10 text-accent-500 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Intermediate</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Refine your technique and tackle more complex repertoire.</p>
+                    </div>
+                    <div class="p-8 border border-slate-200 dark:border-slate-700 rounded-3xl md:col-span-2 lg:col-span-1 md:w-1/2 lg:w-full md:mx-auto">
+                        <i data-lucide="award" class="w-10 h-10 text-green-500 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Advanced</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Masterclasses for performance preparation and theory.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Learning Formats -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-heading font-bold mb-6">Flexible Learning Formats</h2>
+                        <ul class="space-y-4 text-slate-700 dark:text-slate-300">
+                            <li class="flex items-center gap-3"><i data-lucide="user" class="text-primary-500 w-5 h-5"></i> <strong>1-on-1 Private Lessons:</strong> Personalized attention.</li>
+                            <li class="flex items-center gap-3"><i class="text-primary-500 w-5 h-5" data-lucide="users"></i> <strong>Group Classes:</strong> Learn and grow with peers.</li>
+                            <li class="flex items-center gap-3"><i class="text-primary-500 w-5 h-5" data-lucide="video"></i> <strong>Online Lessons:</strong> Learn from the comfort of your home.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800&auto=format&fit=crop" alt="Online learning" class="rounded-3xl shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: CTA -->
+        <section class="py-24 bg-primary-600 text-center text-white">
+            <div class="max-w-3xl mx-auto px-4">
+                <h2 class="text-4xl font-heading font-bold mb-6">Ready to Start?</h2>
+                <a href="contact.html" class="inline-block bg-white text-primary-700 px-8 py-4 rounded-full font-bold shadow-lg hover:scale-105 transition-transform">Book a Trial Now</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <melodia-footer></melodia-footer>
+
+    <script>lucide.createIcons();</script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.course-item');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active state
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-primary-600', 'text-white');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600');
+                    });
+                    btn.classList.add('bg-primary-600', 'text-white');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600');
+
+                    const filter = btn.getAttribute('data-filter');
+                    
+                    items.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

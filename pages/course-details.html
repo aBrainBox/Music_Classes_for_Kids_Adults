@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details | Melodia Music Academy</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' }, accent: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300">
+    <!-- HEADER -->
+    <melodia-header></melodia-header>
+
+    <main class="pt-20">
+        <!-- Section 1: Course Hero -->
+        <section class="relative py-24 lg:py-32 bg-slate-900 overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=1920&auto=format&fit=crop" class="w-full h-full object-cover opacity-20" alt="Guitar Course">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/40"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row gap-12 items-center justify-between" data-aos="fade-up">
+                <div class="w-full md:w-2/3">
+                    <span class="bg-primary-600 text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wider mb-6 inline-block uppercase">Guitar</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-white mb-6 leading-tight">Acoustic Guitar Foundations</h1>
+                    <p class="text-slate-300 text-lg md:text-xl mb-8 max-w-2xl">Master the basics of acoustic guitar in a comprehensive 12-week program designed specifically for adult beginners.</p>
+                    <div class="flex flex-wrap gap-6 text-slate-300 font-medium">
+                        <span class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm"><i data-lucide="bar-chart" class="w-5 h-5 text-primary-400"></i> Beginner Level</span>
+                        <span class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm"><i data-lucide="clock" class="w-5 h-5 text-accent-400"></i> 45 Mins / class</span>
+                        <span class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm"><i data-lucide="calendar" class="w-5 h-5 text-green-400"></i> 12 Weeks</span>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/3">
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700">
+                        <p class="text-3xl font-bold font-heading mb-2 text-slate-900 dark:text-white">$199 <span class="text-base font-normal text-slate-500">/ term</span></p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Next cohort starts October 1st.</p>
+                        <button class="w-full bg-primary-600 text-white py-4 rounded-xl font-bold mb-4 hover:bg-primary-700 transition shadow-lg btn-micro-hover text-lg">Enroll Now</button>
+                        <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Access to Student Dashboard</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Weekly instructor notes</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Digital sheet music included</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Course Overview -->
+        <section class="py-24 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-slate-900 dark:text-white">What You'll Learn</h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-6">This course is designed for absolute beginners. We start from the very beginning—how to hold the guitar and use a pick—and progress steadily toward playing full songs.</p>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">By the end of this 12-week program, you will understand fundamental music theory, master essential open chords, and develop the finger dexterity needed to continue your musical journey independently.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-5 h-5"></i></div>
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Proper Posture & Hand Placement</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-5 h-5"></i></div>
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Reading Chord Charts</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-5 h-5"></i></div>
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Basic Strumming Patterns</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-5 h-5"></i></div>
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Playing 5 Popular Songs</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1549479667-111111111111?q=80&w=800&auto=format&fit=crop" class="rounded-3xl shadow-2xl w-full h-auto object-cover" alt="Student practicing guitar">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Learning Modules -->
+        <section class="py-24 bg-slate-50 dark:bg-slate-800 border-y border-slate-200 dark:border-slate-700">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4 text-slate-900 dark:text-white">Curriculum Timeline</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">A structured, module-by-module approach to learning.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Module 1 -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 font-heading font-bold text-2xl flex items-center justify-center flex-shrink-0">
+                                M1
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">The Basics & Anatomy</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">Weeks 1-3: Tuning, string names, basic posture, and your first three open chords (E, A, D).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Module 2 -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-accent-50 dark:bg-accent-900/20 text-accent-600 dark:text-accent-400 font-heading font-bold text-2xl flex items-center justify-center flex-shrink-0">
+                                M2
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">Rhythm & Strumming</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">Weeks 4-6: Understanding 4/4 time, basic strumming patterns, and transitioning smoothly between chords.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Module 3 -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 font-heading font-bold text-2xl flex items-center justify-center flex-shrink-0">
+                                M3
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">Fingerpicking Intro</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">Weeks 7-9: Introduction to arpeggios, finger independence, and playing basic melodies.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Module 4 -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="400">
+                        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 font-heading font-bold text-2xl flex items-center justify-center flex-shrink-0">
+                                M4
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white mb-2">Performance Prep</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">Weeks 10-12: Putting it all together. Learning full songs and preparing for your first performance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Instructor + Course Benefits -->
+        <section class="py-24 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Instructor Profile -->
+                    <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800 p-10 rounded-3xl border border-slate-100 dark:border-slate-700 text-center" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" class="w-32 h-32 rounded-full object-cover mx-auto mb-6 shadow-lg border-4 border-white dark:border-slate-700" alt="David Chen - Instructor">
+                        <h3 class="text-2xl font-bold font-heading text-slate-900 dark:text-white mb-2">David Chen</h3>
+                        <p class="text-primary-600 dark:text-primary-400 font-bold mb-4">Lead Guitar Instructor</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-8">David has over 15 years of performance experience and has helped hundreds of adults play their first song with confidence.</p>
+                        <a href="instructor-details.html" class="inline-block border-2 border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-400 dark:hover:text-slate-900 px-6 py-2 rounded-full font-bold transition-colors">View Full Profile</a>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div class="lg:col-span-7" data-aos="fade-left">
+                        <h2 class="text-3xl font-heading font-bold mb-8 text-slate-900 dark:text-white">Why Take This Course?</h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="video" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Hybrid Learning Supported</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Miss a class? No problem. Access recorded video summaries of every lesson via the Student Dashboard.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="users" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Small Class Sizes</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Capped at 5 students to ensure personalized feedback and attention from the instructor.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="award" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Certificate of Completion</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Earn a recognized certificate and seamlessly transition into our Intermediate Guitar program.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Book This Class CTA -->
+        <section class="py-24 bg-primary-600 text-white text-center">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="zoom-in">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6">Start Your Musical Journey</h2>
+                <p class="text-xl text-primary-100 mb-10">Spots are limited for the upcoming cohort. Secure your place today.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-primary-700 px-8 py-4 rounded-full font-bold shadow-lg hover:bg-slate-50 transition-all text-lg btn-micro-hover">Enroll in Course</button>
+                    <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary-700 px-8 py-4 rounded-full font-bold transition-all text-lg btn-micro-hover">Contact Admissions</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <melodia-footer></melodia-footer>
+
+    <script>lucide.createIcons();</script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
