@@ -18,7 +18,7 @@ class MelodiaHeader extends HTMLElement {
                 </div>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex space-x-1 lg:space-x-2 items-center">
+                <nav class="hidden xl:flex space-x-1 xl:space-x-2 items-center">
                     
                     <!-- Home Dropdown -->
                     <div class="relative group nav-item px-3 py-2">
@@ -26,8 +26,8 @@ class MelodiaHeader extends HTMLElement {
                             Home <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </button>
                         <div class="nav-dropdown absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 py-2">
-                            <a href="${rootPrefix}index.html" class="block px-4 py-2 text-sm text-primary-600 dark:text-primary-400 font-medium bg-slate-50 dark:bg-slate-700/50">Home 1 (Default)</a>
-                            <a href="${pagesPrefix}home-2.html" class="block px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50">Home 2 (Immersive)</a>
+                            <a href="${rootPrefix}index.html" class="block px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">Home 1 (Default)</a>
+                            <a href="${pagesPrefix}home-2.html" class="block px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">Home 2 (Immersive)</a>
                         </div>
                     </div>
 
@@ -54,7 +54,7 @@ class MelodiaHeader extends HTMLElement {
                 </nav>
 
                 <!-- Actions -->
-                <div class="hidden lg:flex items-center gap-4">
+                <div class="hidden xl:flex items-center gap-4">
                     <!-- Theme Toggle -->
                     <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Toggle Dark Mode">
                         <i data-lucide="moon" class="w-5 h-5 text-slate-600 dark:text-slate-400 block dark:hidden"></i>
@@ -69,7 +69,7 @@ class MelodiaHeader extends HTMLElement {
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="lg:hidden flex items-center gap-3">
+                <div class="xl:hidden flex items-center gap-3">
                     <button id="mobile-menu-btn" class="p-2 text-slate-600 dark:text-slate-300 focus:outline-none">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
@@ -78,15 +78,29 @@ class MelodiaHeader extends HTMLElement {
         </div>
 
         <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-xl overflow-y-auto max-h-[calc(100vh-5rem)]">
-            <div class="px-4 py-5 space-y-4">
-                <a href="${rootPrefix}index.html" class="block font-medium text-slate-600 dark:text-slate-300">Home</a>
-                <a href="${pagesPrefix}home-2.html" class="block font-medium text-slate-600 dark:text-slate-300 pl-4">Home 2</a>
+        <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-xl overflow-y-auto max-h-[calc(100vh-5rem)]">
+            <div class="px-4 py-5 flex flex-col gap-5">
+                
+                <div class="flex flex-col gap-3">
+                    <span class="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-xs">Home</span>
+                    <div class="flex flex-col gap-3 pl-3 border-l-2 border-slate-100 dark:border-slate-800">
+                        <a href="${rootPrefix}index.html" class="block font-medium text-slate-600 dark:text-slate-300">Home 1 (Default)</a>
+                        <a href="${pagesPrefix}home-2.html" class="block font-medium text-slate-600 dark:text-slate-300">Home 2 (Immersive)</a>
+                    </div>
+                </div>
+
                 <a href="${pagesPrefix}about.html" class="block font-medium text-slate-600 dark:text-slate-300">About</a>
                 <a href="${pagesPrefix}courses.html" class="block font-medium text-slate-600 dark:text-slate-300">Classes</a>
                 <a href="${pagesPrefix}instructors.html" class="block font-medium text-slate-600 dark:text-slate-300">Instructors</a>
-                <a href="${pagesPrefix}kids-program.html" class="block font-medium text-slate-600 dark:text-slate-300">Kids Program</a>
-                <a href="${pagesPrefix}adult-program.html" class="block font-medium text-slate-600 dark:text-slate-300">Adult Program</a>
+                
+                <div class="flex flex-col gap-3">
+                    <span class="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-xs">Programs</span>
+                    <div class="flex flex-col gap-3 pl-3 border-l-2 border-slate-100 dark:border-slate-800">
+                        <a href="${pagesPrefix}kids-program.html" class="block font-medium text-slate-600 dark:text-slate-300">Kids Music Program</a>
+                        <a href="${pagesPrefix}adult-program.html" class="block font-medium text-slate-600 dark:text-slate-300">Adult Music Program</a>
+                    </div>
+                </div>
+
                 <a href="${pagesPrefix}blog.html" class="block font-medium text-slate-600 dark:text-slate-300">Blog</a>
                 <a href="${pagesPrefix}contact.html" class="block font-medium text-slate-600 dark:text-slate-300">Contact</a>
                 <a href="${pagesPrefix}dashboard.html" class="block font-medium text-slate-600 dark:text-slate-300">Dashboard</a>
@@ -124,9 +138,10 @@ class MelodiaHeader extends HTMLElement {
                 // Add primary colors
                 link.classList.add('text-primary-600', 'dark:text-primary-400');
                 
-                // If it's in a dropdown, highlight the parent button too
+                // If it's in a dropdown, highlight the parent button too and add active background
                 const dropdown = link.closest('.nav-dropdown');
                 if (dropdown) {
+                    link.classList.add('font-medium', 'bg-slate-50', 'dark:bg-slate-700/50');
                     const btn = dropdown.previousElementSibling;
                     if (btn && btn.tagName === 'BUTTON') {
                         btn.classList.remove('text-slate-600', 'dark:text-slate-300');
@@ -163,13 +178,13 @@ class MelodiaFooter extends HTMLElement {
                         A premium music academy dedicated to nurturing talent and inspiring creativity in students of all ages.
                     </p>
                     <div class="flex gap-4 pt-2">
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 dark:hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
                         </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 dark:hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
                         </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 dark:hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
                         </a>
                     </div>
