@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Melodia Music Academy</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <link rel="icon" type="image/jpeg" href="../assets/images/logo-icon.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -36,10 +36,10 @@
         }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 min-h-screen flex items-center justify-center relative py-12 px-4 sm:px-6 lg:px-8">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 min-h-screen flex flex-col relative p-4 sm:p-6 lg:p-8">
 
-    <!-- Top Right Controls -->
-    <div class="absolute top-4 right-4 sm:top-8 sm:right-8 flex gap-3 z-50">
+    <!-- Top Controls -->
+    <div class="absolute top-4 right-4 rtl:right-auto rtl:left-4 sm:top-8 sm:right-8 sm:rtl:right-auto sm:rtl:left-8 flex gap-3 z-50">
         <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-800 rounded-full shadow-md border border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Toggle Dark Mode">
             <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
             <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
@@ -49,12 +49,12 @@
         </button>
     </div>
 
-    <div class="bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-3xl shadow-xl w-full max-w-md border border-slate-100 dark:border-slate-700 text-center relative z-10">
+    <div class="m-auto mt-20 sm:mt-auto bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-3xl shadow-xl w-full max-w-md border border-slate-100 dark:border-slate-700 text-center relative z-10">
         
         <!-- Logo + Brand Name -->
         <a href="../index.html" class="flex items-center justify-center gap-3 mb-8 hover:opacity-90 transition-opacity">
-            <img src="../assets/images/logo.svg" alt="Melodia Logo" class="w-12 h-12 rounded-full">
-            <span class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Melodia</span>
+            <img src="../assets/images/logo-icon.jpg" alt="Melodia Logo Icon" class="h-12 w-auto object-contain rounded-full">
+                    <span class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Melodia</span>
         </a>
         
         <h2 class="text-2xl font-bold font-heading text-slate-900 dark:text-white mb-6">Welcome Back</h2>

@@ -12,8 +12,8 @@ class MelodiaHeader extends HTMLElement {
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center gap-3">
                     <a href="${rootPrefix}index.html" class="flex items-center gap-3">
-                        <img src="${rootPrefix}assets/images/logo.svg" alt="Melodia Logo" class="h-10 w-10 rounded-full object-cover shadow-sm">
-                        <span class="font-heading font-bold text-2xl tracking-tight text-slate-900 dark:text-white">Melodia</span>
+                        <img src="${rootPrefix}assets/images/logo-icon.jpg" alt="Melodia Logo Icon" class="h-12 w-auto object-contain rounded-full">
+                        <span class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Melodia</span>
                     </a>
                 </div>
 
@@ -171,8 +171,8 @@ class MelodiaFooter extends HTMLElement {
                 <!-- Brand Info -->
                 <div class="space-y-4">
                     <a href="${rootPrefix}index.html" class="flex items-center gap-3 mb-6">
-                        <img src="${rootPrefix}assets/images/logo.svg" alt="Melodia Logo" class="h-10 w-10 rounded-full object-cover">
-                        <span class="font-heading font-bold text-2xl tracking-tight text-slate-900 dark:text-white">Melodia</span>
+                        <img src="${rootPrefix}assets/images/logo-icon.jpg" alt="Melodia Logo Icon" class="h-12 w-auto object-contain rounded-full">
+                        <span class="font-heading font-extrabold text-3xl text-slate-900 dark:text-white tracking-tight">Melodia</span>
                     </a>
                     <p class="text-slate-600 dark:text-slate-400 text-sm">
                         A premium music academy dedicated to nurturing talent and inspiring creativity in students of all ages.
